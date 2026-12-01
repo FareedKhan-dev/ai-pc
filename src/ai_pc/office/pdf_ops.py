@@ -237,7 +237,7 @@ def pack(parts, out, cover=None, numbers=False, watermark=None, server=None, com
             ty = float(page.mediabox.bottom) + float(page.mediabox.height) - H
             page.merge_transformed_page(o, Transformation().translate(tx, ty), over=True)
     if compress_it:
-        w.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+        w.compress_identical_objects()
     tmp = out.with_suffix(".tmp.pdf")
     with open(tmp, "wb") as f:
         w.write(f)
@@ -308,7 +308,7 @@ def compress(src, out, quality=60, max_px=1800):
             except Exception:  # noqa: BLE001  (an image pypdf cannot re-encode stays as it is)
                 continue
         page.compress_content_streams()
-    w.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+    w.compress_identical_objects()
     out = Path(out)
     with open(out, "wb") as f:
         w.write(f)
